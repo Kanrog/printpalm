@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintPalm</title>
+<meta name="description" content="Touch-screen firmware for the BTT K-Touch and PandaTouch that controls your Klipper printers through Moonraker.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="https://kanrog.com/kit.css?v=20261209">
+<link rel="stylesheet" href="https://kanrog.com/theme.css?v=20261209">
+<style>
+  /* PrintPalm: shared Kanrog kit + site theme colours. --bezel is the screen's own edge colour. */
+  body{--bezel:#07060b}
+  .container{display:flex;flex-direction:column;gap:56px;padding-bottom:10px}
+  section>p.lead{margin:-8px 0 22px;max-width:52em}
+
+  /* hero */
+  .pp-title{display:flex;align-items:center;gap:14px}
+  .pp-title img{width:1.1em;height:1.1em;flex:none}
+  .k-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:center}
+  .hero-text .badge{display:inline-block;background:var(--accent2);color:var(--ink);font-weight:700;font-size:.85rem;padding:2px 10px;border:2px solid var(--ink);margin-bottom:14px}
+  .hero-text p{margin-bottom:22px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* a screenshot in a screen-coloured bezel, like the real panel */
+  img.screen{display:block;width:100%;height:auto;border:12px solid var(--bezel);border-radius:16px;box-shadow:-6px 6px 0 var(--ink);background:var(--bezel)}
+
+  /* feature grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px}
+  .feat h3{margin:0 0 6px;font-size:1.12rem}
+  .feat p{margin:0;font-size:.95rem}
+  .feat .ico{font-size:1.5rem;line-height:1;margin-bottom:10px}
+
+  /* screenshots */
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px}
+  .shots figure{margin:0}
+  .shots figcaption{margin-top:14px;font-size:.93rem}
+
+  /* how it works */
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:14px;margin-bottom:34px}
+  .flow .k-box{padding:20px 22px 22px}
+  .flow h3{margin:0 0 6px;font-size:1.05rem}
+  .flow p{margin:0;font-size:.92rem}
+  .flow .arrow{align-self:center;font-size:1.8rem;font-weight:700}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+  table.k-table{width:100%;border-collapse:collapse;background:#fff;border:var(--o) solid var(--ink);font-size:.93rem}
+  .k-table th,.k-table td{text-align:left;padding:8px 12px;border-bottom:1.5px solid var(--tint);vertical-align:top}
+  .k-table th{background:var(--ink);color:var(--card);font-weight:700}
+  .k-table tr:last-child td{border-bottom:0}
+  .k-box h3{margin:0 0 10px;font-size:1.1rem}
+  .k-box ul,.k-box ol{margin:0;padding-left:1.2em}
+  .k-box li{margin:4px 0}
+  .k-box p{margin:0 0 10px}
+  .k-box p:last-child{margin-bottom:0}
+  code{background:var(--tint);padding:0 4px;border:1px solid var(--ink);font-size:.9em;word-break:break-all}
+  .warn{--fill:var(--pink)}
+
+  /* getting started */
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px}
+  .steps li{counter-increment:s}
+  .steps li .k-box{height:100%;box-sizing:border-box}
+  .steps li h3::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-right:10px;background:var(--accent2);border:2px solid var(--ink);font-size:1.05rem}
+  .steps li h3{display:flex;align-items:center}
+  .steps p{font-size:.95rem}
+  .foot-note{font-size:.85rem;opacity:.85}
+
+  @media(max-width:900px){
+    .k-hero,.two{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+    .flow .arrow{transform:rotate(90deg);justify-self:center}
+    .shots{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body class="k">
+<header class="k-wrap k-bar">
+  <a class="k-brand" href="https://kanrog.com/"><img src="https://kanrog.com/Kanrog%20LOGO%20wtext.png" height="42" alt="Kanrog Creations logo"><span>KANROG CREATIONS</span></a>
+  <nav class="k-links">
+    <a class="k-home alt" href="https://github.com/Kanrog/printpalm/releases" target="_blank" rel="noopener noreferrer">Firmware releases</a>
+    <a class="k-home" href="https://kanrog.com/#software">← All projects</a>
+  </nav>
+</header>
+
+<main class="k-wrap container">
+  <section class="k-hero">
+    <div class="hero-text">
+      <span class="badge">Beta 0.1</span>
+      <h1 class="pp-title"><img src="icon.svg" alt="" width="52" height="52">PrintPalm</h1>
+      <p>Touch-screen firmware for the BTT K-Touch and PandaTouch. It turns the little screen into a control panel for your Klipper printers: watch the print, pause or cancel it, start the next file, set temperatures, move the head and run your macros, all without opening a browser.</p>
+      <div class="hero-btns">
+        <a class="k-btn" href="https://kanrog.com/esp-flasher/?p=printpalm">Install in your browser</a>
+        <a class="k-btn alt" href="#screens">Screens</a>
+        <a class="k-btn alt" href="#start">Getting started</a>
+      </div>
+    </div>
+    <img class="screen" src="images/home.png" width="800" height="480" alt="PrintPalm's Home tab during a print: a picture of the part, 58% done, layer 13 of 80, time left and done-at time, temperatures, speed, flow, and Pause, Cancel and Emergency stop buttons">
+  </section>
+
+  <section id="features">
+    <h2 class="k-tag">What it does</h2>
+    <div class="grid">
+      <div class="k-box sm feat"><div class="ico">📊</div><h3>The print at a glance</h3><p>Progress, layer, time spent, time left and the clock time it will be done, next to a picture of the part, the temperatures and the live speed and flow.</p></div>
+      <div class="k-box sm feat"><div class="ico">⏯️</div><h3>Pause, resume, cancel</h3><p>Big buttons for the things you do most. Cancel asks first, and the emergency stop is always one tap away.</p></div>
+      <div class="k-box sm feat"><div class="ico">🖼️</div><h3>Files with pictures</h3><p>Your newest uploads with the slicer's thumbnail, print time and filament. Tap one to print it. When a print finishes, <b>Print again</b> is right there.</p></div>
+      <div class="k-box sm feat"><div class="ico">🌡️</div><h3>Heat</h3><p>Hotend and bed targets on a number pad, presets for PLA, PETG and ABS, one tap to cool down, and any chamber sensors your printer has.</p></div>
+      <div class="k-box sm feat"><div class="ico">🧵</div><h3>Filament in and out</h3><p>Load and unload with your own length and temperature. Loading slows down for the last 20 mm, so the filament doesn't ram into the nozzle.</p></div>
+      <div class="k-box sm feat"><div class="ico">✥</div><h3>Move</h3><p>Jog X, Y and Z in steps of 0.1 to 50 mm, home, and turn the motors off. The position is shown live.</p></div>
+      <div class="k-box sm feat"><div class="ico">🎛️</div><h3>Tune while it prints</h3><p>Z offset (baby steps, and save it for next time), speed, flow, part fan and pressure advance, each with a reset.</p></div>
+      <div class="k-box sm feat"><div class="ico">⚡</div><h3>Your macros</h3><p>Every macro on the printer, on pages you flip with Next and Back. Choose which ones show up, so the ones you use are on the first page.</p></div>
+      <div class="k-box sm feat"><div class="ico">✂️</div><h3>Exclude objects</h3><p>One part of the plate came loose? Skip just that object and let the rest finish.</p></div>
+      <div class="k-box sm feat"><div class="ico">🖨️</div><h3>Several printers</h3><p>Up to 8 printers on one screen. It finds them on your network, and you switch with a tap on the printer's name.</p></div>
+      <div class="k-box sm feat"><div class="ico">📶</div><h3>Set up on the screen</h3><p>Pick your Wi-Fi and type its password right on the touchscreen. No phone or app needed (a phone setup page is there too, if you prefer).</p></div>
+      <div class="k-box sm feat"><div class="ico">🔔</div><h3>Tells you when it's done</h3><p>A pop-up when a print finishes, with how long it took and a <b>Print again</b> button. If a print fails or the printer stops, it tells you why.</p></div>
+      <div class="k-box sm feat"><div class="ico">🌐</div><h3>Screen in your browser</h3><p>The settings page shows the screen live, and you can click it to tap. Handy when the printer is in another room.</p></div>
+      <div class="k-box sm feat"><div class="ico">🔄</div><h3>Updates from GitHub</h3><p>The screen tells you when a new version is out and installs it with one tap. If the new firmware won't start, it goes back to the old one.</p></div>
+      <div class="k-box sm feat"><div class="ico">🏠</div><h3>Stays on your network</h3><p>It talks straight to Moonraker on your printers. No cloud account, no app, no subscription.</p></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2 class="k-tag">The screens</h2>
+    <p class="lead">Real screenshots from a K-Touch running PrintPalm, taken during a print.</p>
+    <div class="shots">
+      <figure>
+        <a href="images/files.png"><img class="screen" src="images/files.png" width="800" height="480" alt="Files tab: ten recent uploads in two columns, each with a thumbnail, print time, filament length and age" loading="lazy"></a>
+        <figcaption><b>Files.</b> The 10 newest uploads with their thumbnails, print time and filament length. Tap one to see it and start the print.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/heat.png"><img class="screen" src="images/heat.png" width="800" height="480" alt="Heat tab: hotend at 209 and bed at 60, both at target, a chamber sensor, and presets for PLA, PETG, ABS, Cooldown and Filament" loading="lazy"></a>
+        <figcaption><b>Heat.</b> Set a temperature on the number pad or pick a preset. <b>Filament</b> opens load and unload.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/tune.png"><img class="screen" src="images/tune.png" width="800" height="480" alt="Tune tab: Z offset with save, speed, flow, part fan and pressure advance, each with step buttons" loading="lazy"></a>
+        <figcaption><b>Tune.</b> Change the print while it runs: Z offset, speed, flow, fan and pressure advance.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/move.png"><img class="screen" src="images/move.png" width="800" height="480" alt="Move tab: X, Y and Z arrows, home buttons, step sizes from 0.1 to 50 mm, the live position, Home all and Motors off" loading="lazy"></a>
+        <figcaption><b>Move.</b> Jog in four step sizes, home one axis or all, and see where the head is.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/macros.png"><img class="screen" src="images/macros.png" width="800" height="480" alt="Macros tab: page 1 of 7 of the printer's 80 macros, with Back, Next and Edit buttons" loading="lazy"></a>
+        <figcaption><b>Macros.</b> All 80 macros of this printer on 7 pages. <b>Edit</b> picks which ones to show.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/wifi.png"><img class="screen" src="images/wifi.png" width="800" height="480" alt="Choose your Wi-Fi: a list of nearby networks with signal strength and padlocks; the names are blurred" loading="lazy"></a>
+        <figcaption><b>Wi-Fi setup.</b> Tap your network and type the password on the screen's keyboard. (Network names blurred here.)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 class="k-tag">How it works</h2>
+    <div class="flow">
+      <div class="k-box sm"><h3>Your Klipper printers</h3><p>Moonraker on each printer sends its state, progress and temperatures as they change.</p></div>
+      <div class="arrow" aria-hidden="true">⇄</div>
+      <div class="k-box sm"><h3>K-Touch / PandaTouch</h3><p>An ESP32-S3 with an 800×480 touch screen. PrintPalm keeps a live connection to the printer you're looking at.</p></div>
+      <div class="arrow" aria-hidden="true">⇄</div>
+      <div class="k-box sm"><h3>You</h3><p>Tap to pause, start, heat, move or tune. The command goes straight to Klipper.</p></div>
+    </div>
+    <div class="two">
+      <div class="k-box">
+        <h3>Under the hood</h3>
+        <ul>
+          <li>PrintPalm talks to Moonraker over a websocket and subscribes to the printer's status, so the screen updates the moment something changes. Port 7125 by default; an API key is supported.</li>
+          <li>Thumbnails are the PNGs your slicer puts in the G-code. Moonraker hands them out, and the screen decodes and scales them itself.</li>
+          <li>The settings page runs on the screen, at <code>http://printpalm.local</code>: printers, API keys, the clock and the live view.</li>
+          <li>The printer scan asks every address on your network whether Moonraker answers, then shows the printers by name.</li>
+          <li>Updates come from the public releases over a verified HTTPS connection, and are checked against their checksum before they're installed.</li>
+          <li>Built with LVGL 9 on the Arduino core for the ESP32-S3, in Space Grotesk with Lucide icons.</li>
+        </ul>
+      </div>
+      <div>
+        <table class="k-table">
+          <thead><tr><th>You need</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><b>BTT K-Touch</b> or <b>BTT PandaTouch</b></td><td>The same board inside. PrintPalm replaces the stock firmware.</td></tr>
+            <tr><td><b>Klipper printers with Moonraker</b></td><td>Anything that runs Mainsail or Fluidd. Up to 8 per screen.</td></tr>
+            <tr><td><b>2.4 GHz Wi-Fi</b></td><td>The ESP32-S3 can't use 5 GHz. The printers can be on either, as long as they're on the same network.</td></tr>
+            <tr><td><b>USB-C cable</b> and Chrome or Edge</td><td>Once, to install. After that, power from any USB charger.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2 class="k-tag">Getting started</h2>
+    <div class="k-box sm warn" style="margin-bottom:30px"><p><b>Installing PrintPalm replaces BTT's stock firmware.</b> The browser installer can't save a copy. If you might want it back, back it up first with <a href="https://docs.espressif.com/projects/esptool/en/latest/esp32s3/installation.html" target="_blank" rel="noopener noreferrer">esptool</a>:<br><code>esptool.py --chip esp32s3 --baud 460800 read_flash 0 0x1000000 stock-firmware.bin</code><br>To go back later: <code>esptool.py --chip esp32s3 write_flash 0 stock-firmware.bin</code></p></div>
+    <ol class="steps">
+      <li><div class="k-box"><h3>Install</h3><p>Plug the screen into a computer, open the <a href="https://kanrog.com/esp-flasher/?p=printpalm">Web Flasher</a> in Chrome or Edge and click <b>Install</b>. It has a step-by-step guide with every screen you'll see.</p></div></li>
+      <li><div class="k-box"><h3>Join your Wi-Fi</h3><p>The screen restarts and shows <b>Choose your Wi-Fi</b>. Tap your network, type the password and tap <b>Connect</b>.</p></div></li>
+      <li><div class="k-box"><h3>Add your printer</h3><p>Tap <b>Find printers</b> and tap yours in the list. Not there? <b>Type an address</b>: the one you use for Mainsail or Fluidd.</p></div></li>
+      <li><div class="k-box"><h3>Print</h3><p>Home shows your printer. Add more with a tap on its name at the top left. New versions show up under <b>More → Check for updates</b>.</p></div></li>
+    </ol>
+  </section>
+
+  <p class="foot-note">PrintPalm is an independent project. It isn't made or supported by BIGTREETECH; K-Touch and PandaTouch are their products. Klipper, Moonraker, Mainsail and Fluidd are open-source projects of their own.</p>
+</main>
+
+<footer class="k-foot">PrintPalm is a <a href="https://kanrog.com/">Kanrog Creations</a> project. <a href="https://github.com/Kanrog/printpalm/releases" target="_blank" rel="noopener noreferrer">Firmware releases</a> · <a href="https://kanrog.com/esp-flasher/?p=printpalm">Web Flasher</a></footer>
+</body>
+</html>
