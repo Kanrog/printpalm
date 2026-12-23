@@ -35,6 +35,8 @@
   .shots{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px}
   .shots figure{margin:0}
   .shots figcaption{margin-top:14px;font-size:.93rem}
+  .shots figure.tall{grid-row:span 2}
+  .shots figure.tall img.screen{max-width:340px;margin:0 auto}
 
   /* how it works */
   .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:14px;margin-bottom:34px}
@@ -102,15 +104,20 @@
       <div class="k-box sm feat"><div class="ico">📊</div><h3>The print at a glance</h3><p>Progress, layer, time spent, time left and the clock time it will be done, next to a picture of the part, the temperatures and the live speed and flow.</p></div>
       <div class="k-box sm feat"><div class="ico">⏯️</div><h3>Pause, resume, cancel</h3><p>Big buttons for the things you do most. Cancel asks first, and the emergency stop is always one tap away.</p></div>
       <div class="k-box sm feat"><div class="ico">🖼️</div><h3>Files with pictures</h3><p>Your newest uploads with the slicer's thumbnail, print time and filament. Tap one to print it. When a print finishes, <b>Print again</b> is right there.</p></div>
-      <div class="k-box sm feat"><div class="ico">🌡️</div><h3>Heat</h3><p>Hotend and bed targets on a number pad, presets for PLA, PETG and ABS, one tap to cool down, and any chamber sensors your printer has.</p></div>
+      <div class="k-box sm feat"><div class="ico">🌡️</div><h3>Heat</h3><p>Hotend and bed targets on a number pad, up to four presets you name and set yourself, one tap to cool down, and any chamber sensors your printer has.</p></div>
       <div class="k-box sm feat"><div class="ico">🧵</div><h3>Filament in and out</h3><p>Load and unload with your own length and temperature. Loading slows down for the last 20 mm, so the filament doesn't ram into the nozzle.</p></div>
       <div class="k-box sm feat"><div class="ico">✥</div><h3>Move</h3><p>Jog X, Y and Z in steps of 0.1 to 50 mm, home, and turn the motors off. The position is shown live.</p></div>
       <div class="k-box sm feat"><div class="ico">🎛️</div><h3>Tune while it prints</h3><p>Z offset (baby steps, and save it for next time), speed, flow, part fan and pressure advance, each with a reset.</p></div>
       <div class="k-box sm feat"><div class="ico">⚡</div><h3>Your macros</h3><p>Every macro on the printer, on pages you flip with Next and Back. Choose which ones show up, so the ones you use are on the first page.</p></div>
       <div class="k-box sm feat"><div class="ico">✂️</div><h3>Exclude objects</h3><p>One part of the plate came loose? Skip just that object and let the rest finish.</p></div>
-      <div class="k-box sm feat"><div class="ico">🖨️</div><h3>Several printers</h3><p>Up to 8 printers on one screen. It finds them on your network, and you switch with a tap on the printer's name.</p></div>
+      <div class="k-box sm feat"><div class="ico">🖨️</div><h3>All your printers</h3><p>Up to 8 printers on one screen, found on your network. <b>Printers</b> shows them all at once, with progress, state and temperatures, and a tap puts one on the main screen.</p></div>
+      <div class="k-box sm feat"><div class="ico">📐</div><h3>Calibrate</h3><p>Bed mesh, screws tilt, bed screws, probe Z offset and PID tuning for the hotend and bed, each a tap away, with the paper test done on the screen.</p></div>
+      <div class="k-box sm feat"><div class="ico">⌨️</div><h3>Console</h3><p>Klipper's messages as they come, and any G-code you type on the screen's keyboard.</p></div>
+      <div class="k-box sm feat"><div class="ico">🕘</div><h3>Print history</h3><p>The last 10 prints: how they ended, how long they took, and <b>Print again</b> for any of them.</p></div>
       <div class="k-box sm feat"><div class="ico">📶</div><h3>Set up on the screen</h3><p>Pick your Wi-Fi and type its password right on the touchscreen. No phone or app needed (a phone setup page is there too, if you prefer).</p></div>
-      <div class="k-box sm feat"><div class="ico">🔔</div><h3>Tells you when it's done</h3><p>A pop-up when a print finishes, with how long it took and a <b>Print again</b> button. If a print fails or the printer stops, it tells you why.</p></div>
+      <div class="k-box sm feat"><div class="ico">🔔</div><h3>Tells you when it's done</h3><p>A pop-up when a print finishes, with how long it took and a <b>Print again</b> button, and the screen flashes so you notice it from across the room. If a print fails or the printer stops, it tells you why. After a while you choose, the printer shows as Ready again.</p></div>
+      <div class="k-box sm feat"><div class="ico">🌙</div><h3>Sleeps when you're away</h3><p>It dims, then turns off, after a time you pick. While a print runs it only dims, so the progress stays readable. A tap wakes it.</p></div>
+      <div class="k-box sm feat"><div class="ico">📱</div><h3>Any way up</h3><p>Landscape or portrait, either way round, so it fits where you mount it. Every page has its own tall layout.</p></div>
       <div class="k-box sm feat"><div class="ico">🌐</div><h3>Screen in your browser</h3><p>The settings page shows the screen live, and you can click it to tap. Handy when the printer is in another room.</p></div>
       <div class="k-box sm feat"><div class="ico">🔄</div><h3>Updates from GitHub</h3><p>The screen tells you when a new version is out and installs it with one tap. If the new firmware won't start, it goes back to the old one.</p></div>
       <div class="k-box sm feat"><div class="ico">🏠</div><h3>Stays on your network</h3><p>It talks straight to Moonraker on your printers. No cloud account, no app, no subscription.</p></div>
@@ -119,7 +126,7 @@
 
   <section id="screens">
     <h2 class="k-tag">The screens</h2>
-    <p class="lead">Real screenshots from a K-Touch running PrintPalm, taken during a print.</p>
+    <p class="lead">Real screenshots from a K-Touch running PrintPalm, some taken during a print.</p>
     <div class="shots">
       <figure>
         <a href="images/files.png"><img class="screen" src="images/files.png" width="800" height="480" alt="Files tab: ten recent uploads in two columns, each with a thumbnail, print time, filament length and age" loading="lazy"></a>
@@ -144,6 +151,26 @@
       <figure>
         <a href="images/wifi.png"><img class="screen" src="images/wifi.png" width="800" height="480" alt="Choose your Wi-Fi: a list of nearby networks with signal strength and padlocks; the names are blurred" loading="lazy"></a>
         <figcaption><b>Wi-Fi setup.</b> Tap your network and type the password on the screen's keyboard. (Network names blurred here.)</figcaption>
+      </figure>
+      <figure>
+        <a href="images/printers.png"><img class="screen" src="images/printers.png" width="800" height="480" alt="All printers: three cards, one printing at 57% with its file name and temperatures, one offline, one ready" loading="lazy"></a>
+        <figcaption><b>All printers.</b> Every printer at a glance: printing, ready or offline. Tap one to show it on the main screen.</figcaption>
+      </figure>
+      <figure class="tall">
+        <a href="images/portrait.png"><img class="screen" src="images/portrait.png" width="480" height="800" alt="Home in portrait during a print: the part's picture, 61%, layer 10 of 52, time left and done-at time, six value tiles, Emergency stop, Pause and Cancel" loading="lazy"></a>
+        <figcaption><b>Portrait.</b> Home standing up, mid-print. Every page and pop-up has a tall layout.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/history.png"><img class="screen" src="images/history.png" width="800" height="480" alt="Files, History: the last 10 prints with thumbnails, Finished or Cancelled, how long each took and when" loading="lazy"></a>
+        <figcaption><b>History.</b> The last 10 prints with how they ended. Tap one to print it again.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/console.png"><img class="screen" src="images/console.png" width="800" height="480" alt="Console: commands sent and Klipper's replies, with Older, Newer and Send G-code buttons" loading="lazy"></a>
+        <figcaption><b>Console.</b> Klipper's messages, and <b>Send G-code</b> for anything else.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/screen.png"><img class="screen" src="images/screen.png" width="800" height="480" alt="Screen settings: brightness slider, sleep, flash on finish, four orientations and Restart screen" loading="lazy"></a>
+        <figcaption><b>Screen settings.</b> Brightness, sleep, flash on finish and which way up, all on one page.</figcaption>
       </figure>
     </div>
   </section>
@@ -190,7 +217,7 @@
       <li><div class="k-box"><h3>Install</h3><p>Plug the screen into a computer, open the <a href="https://kanrog.com/esp-flasher/?p=printpalm">Web Flasher</a> in Chrome or Edge and click <b>Install</b>. It has a step-by-step guide with every screen you'll see.</p></div></li>
       <li><div class="k-box"><h3>Join your Wi-Fi</h3><p>The screen restarts and shows <b>Choose your Wi-Fi</b>. Tap your network, type the password and tap <b>Connect</b>.</p></div></li>
       <li><div class="k-box"><h3>Add your printer</h3><p>Tap <b>Find printers</b> and tap yours in the list. Not there? <b>Type an address</b>: the one you use for Mainsail or Fluidd.</p></div></li>
-      <li><div class="k-box"><h3>Print</h3><p>Home shows your printer. Add more with a tap on its name at the top left. New versions show up under <b>More → Check for updates</b>.</p></div></li>
+      <li><div class="k-box"><h3>Print</h3><p>Home shows your printer. Add more under <b>More → Switch printer</b>, and see them all with <b>Printers</b> at the top. New versions show up under <b>More → Check for updates</b>.</p></div></li>
     </ol>
   </section>
 
