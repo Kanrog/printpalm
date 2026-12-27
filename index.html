@@ -23,6 +23,8 @@
   .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
 
   /* a screenshot in a screen-coloured bezel, like the real panel */
+  /* the photo of the real screen in the hero */
+  img.photo{display:block;width:100%;height:auto;border:var(--o) solid var(--ink);box-shadow:-6px 6px 0 var(--ink)}
   img.screen{display:block;width:100%;height:auto;border:12px solid var(--bezel);border-radius:16px;box-shadow:-6px 6px 0 var(--ink);background:var(--bezel)}
 
   /* feature grid */
@@ -106,7 +108,7 @@
         <a class="k-btn alt" href="#start">Getting started</a>
       </div>
     </div>
-    <img class="screen" src="images/home.png" width="800" height="480" alt="PrintPalm's Home tab during a print: a picture of the part, 41% done, layer 5 of 85, time left and done-at time, temperatures, speed, flow, and Pause, Cancel and Emergency stop buttons">
+    <img class="photo" src="images/k-touch.jpg" width="1400" height="1159" alt="A BTT K-Touch on a desk running PrintPalm during a print: 48% done, layer 17 of 92, time left and done-at time, temperatures, speed, flow, and Pause, Cancel and Emergency stop buttons">
   </section>
 
   <section id="features">
@@ -144,6 +146,10 @@
     <h2 class="k-tag">The screens</h2>
     <p class="lead">Real screenshots from a K-Touch running PrintPalm, some taken during a print.</p>
     <div class="shots">
+      <figure>
+        <a href="images/home.png"><img class="screen" src="images/home.png" width="800" height="480" alt="PrintPalm's Home tab during a print: a picture of the part, 41% done, layer 5 of 85, time left and done-at time, temperatures, speed, flow, and Pause, Cancel and Emergency stop buttons" loading="lazy"></a>
+        <figcaption><b>Home.</b> The print at a glance: progress, layer, time left and when it's done, with Pause, Cancel and the emergency stop.</figcaption>
+      </figure>
       <figure>
         <a href="images/files.png"><img class="screen" src="images/files.png" width="800" height="480" alt="Files tab, with a History button: ten recent uploads in two columns, each with a thumbnail, print time, filament length and age" loading="lazy"></a>
         <figcaption><b>Files.</b> The 10 newest uploads with their thumbnails, print time and filament length. Tap one to see it and start the print.</figcaption>
