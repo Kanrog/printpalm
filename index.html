@@ -30,6 +30,17 @@
   .feat h3{margin:0 0 6px;font-size:1.12rem}
   .feat p{margin:0;font-size:.95rem}
   .feat .ico{font-size:1.5rem;line-height:1;margin-bottom:10px}
+  .feat{scroll-margin-top:24px}
+  .feat:target{--fill:var(--accent2)}
+  .back{margin:26px 0 0;font-size:.95rem}
+
+  /* short feature tiles, each linking to its card in "Features in detail" */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px 22px}
+  a.tile{display:flex;align-items:center;gap:12px;padding:12px 16px;color:inherit;text-decoration:none}
+  a.tile .ico{font-size:1.35rem;line-height:1;flex:none;width:1.6rem;text-align:center}
+  a.tile b{display:block;font-size:1rem}
+  a.tile b+span{display:block;font-size:.86rem;opacity:.85}
+  a.tile:hover b{text-decoration:underline}
 
   /* screenshots */
   .shots{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px}
@@ -91,7 +102,7 @@
       <p>Touch-screen firmware for the BTT K-Touch and PandaTouch. It turns the little screen into a control panel for your Klipper printers: watch the print, pause or cancel it, start the next file, set temperatures, move the head and run your macros, all without opening a browser.</p>
       <div class="hero-btns">
         <a class="k-btn" href="https://kanrog.com/esp-flasher/?p=printpalm">Install in your browser</a>
-        <a class="k-btn alt" href="#screens">Screens</a>
+        <a class="k-btn alt" href="#features">Features</a>
         <a class="k-btn alt" href="#start">Getting started</a>
       </div>
     </div>
@@ -100,27 +111,32 @@
 
   <section id="features">
     <h2 class="k-tag">What it does</h2>
-    <div class="grid">
-      <div class="k-box sm feat"><div class="ico">📊</div><h3>The print at a glance</h3><p>Progress, layer, time spent, time left and the clock time it will be done, next to a picture of the part, the temperatures and the live speed and flow.</p></div>
-      <div class="k-box sm feat"><div class="ico">⏯️</div><h3>Pause, resume, cancel</h3><p>Big buttons for the things you do most. Cancel asks first, and the emergency stop is always one tap away.</p></div>
-      <div class="k-box sm feat"><div class="ico">🖼️</div><h3>Files with pictures</h3><p>Your newest uploads with the slicer's thumbnail, print time and filament. Tap one to print it. When a print finishes, <b>Print again</b> is right there.</p></div>
-      <div class="k-box sm feat"><div class="ico">🌡️</div><h3>Heat</h3><p>Hotend and bed targets on a number pad, up to four presets you name and set yourself, one tap to cool down, and any chamber sensors your printer has.</p></div>
-      <div class="k-box sm feat"><div class="ico">🧵</div><h3>Filament in and out</h3><p>Load and unload with your own length and temperature. Loading slows down for the last 20 mm, so the filament doesn't ram into the nozzle.</p></div>
-      <div class="k-box sm feat"><div class="ico">✥</div><h3>Move</h3><p>Jog X, Y and Z in steps of 0.1 to 50 mm, home, and turn the motors off. The position is shown live.</p></div>
-      <div class="k-box sm feat"><div class="ico">🎛️</div><h3>Tune while it prints</h3><p>Z offset (baby steps, and save it for next time), speed, flow, part fan and pressure advance, each with a reset.</p></div>
-      <div class="k-box sm feat"><div class="ico">⚡</div><h3>Your macros</h3><p>Every macro on the printer, on pages you flip with Next and Back. Choose which ones show up, so the ones you use are on the first page.</p></div>
-      <div class="k-box sm feat"><div class="ico">✂️</div><h3>Exclude objects</h3><p>One part of the plate came loose? Skip just that object and let the rest finish.</p></div>
-      <div class="k-box sm feat"><div class="ico">🖨️</div><h3>All your printers</h3><p>Up to 8 printers on one screen, found on your network. <b>Printers</b> shows them all at once, with progress, state and temperatures, and a tap puts one on the main screen.</p></div>
-      <div class="k-box sm feat"><div class="ico">📐</div><h3>Calibrate</h3><p>Bed mesh, screws tilt, bed screws, probe Z offset and PID tuning for the hotend and bed, each a tap away, with the paper test done on the screen.</p></div>
-      <div class="k-box sm feat"><div class="ico">⌨️</div><h3>Console</h3><p>Klipper's messages as they come, and any G-code you type on the screen's keyboard.</p></div>
-      <div class="k-box sm feat"><div class="ico">🕘</div><h3>Print history</h3><p>The last 10 prints: how they ended, how long they took, and <b>Print again</b> for any of them.</p></div>
-      <div class="k-box sm feat"><div class="ico">📶</div><h3>Set up on the screen</h3><p>Pick your Wi-Fi and type its password right on the touchscreen. No phone or app needed (a phone setup page is there too, if you prefer).</p></div>
-      <div class="k-box sm feat"><div class="ico">🔔</div><h3>Tells you when it's done</h3><p>A pop-up when a print finishes, with how long it took and a <b>Print again</b> button, and the screen flashes so you notice it from across the room. If a print fails or the printer stops, it tells you why. After a while you choose, the printer shows as Ready again.</p></div>
-      <div class="k-box sm feat"><div class="ico">🌙</div><h3>Sleeps when you're away</h3><p>It dims, then turns off, after a time you pick. While a print runs it only dims, so the progress stays readable. A tap wakes it.</p></div>
-      <div class="k-box sm feat"><div class="ico">📱</div><h3>Any way up</h3><p>Landscape or portrait, either way round, so it fits where you mount it. Every page has its own tall layout.</p></div>
-      <div class="k-box sm feat"><div class="ico">🌐</div><h3>Screen in your browser</h3><p>The settings page shows the screen live, and you can click it to tap. Handy when the printer is in another room.</p></div>
-      <div class="k-box sm feat"><div class="ico">🔄</div><h3>Updates from GitHub</h3><p>The screen tells you when a new version is out and installs it with one tap. If the new firmware won't start, it goes back to the old one.</p></div>
-      <div class="k-box sm feat"><div class="ico">🏠</div><h3>Stays on your network</h3><p>It talks straight to Moonraker on your printers. No cloud account, no app, no subscription.</p></div>
+    <p class="lead">Tap a feature for the details.</p>
+    <div class="tiles">
+      <a class="k-box sm tile" href="#f-glance"><span class="ico">📊</span><span><b>The print at a glance</b><span>Progress, time left, done-at.</span></span></a>
+      <a class="k-box sm tile" href="#f-control"><span class="ico">⏯️</span><span><b>Pause, resume, cancel</b><span>Big buttons, emergency stop.</span></span></a>
+      <a class="k-box sm tile" href="#f-files"><span class="ico">🖼️</span><span><b>Files with pictures</b><span>Thumbnails. Tap one to print.</span></span></a>
+      <a class="k-box sm tile" href="#f-heat"><span class="ico">🌡️</span><span><b>Heat</b><span>Number pad and presets.</span></span></a>
+      <a class="k-box sm tile" href="#f-filament"><span class="ico">🧵</span><span><b>Filament in and out</b><span>Load and unload in one tap.</span></span></a>
+      <a class="k-box sm tile" href="#f-move"><span class="ico">✥</span><span><b>Move</b><span>Jog, home and motors off.</span></span></a>
+      <a class="k-box sm tile" href="#f-tune"><span class="ico">🎛️</span><span><b>Tune while it prints</b><span>Z offset, speed, flow, fan.</span></span></a>
+      <a class="k-box sm tile" href="#f-fans"><span class="ico">🌀</span><span><b>Fans, lights &amp; power</b><span>Extra fans, LEDs, smart plugs.</span></span></a>
+      <a class="k-box sm tile" href="#f-macros"><span class="ico">⚡</span><span><b>Your macros</b><span>Your favourites first.</span></span></a>
+      <a class="k-box sm tile" href="#f-exclude"><span class="ico">✂️</span><span><b>Exclude objects</b><span>Skip the one part that failed.</span></span></a>
+      <a class="k-box sm tile" href="#f-printers"><span class="ico">🖨️</span><span><b>All your printers</b><span>Up to 8 on one screen.</span></span></a>
+      <a class="k-box sm tile" href="#f-calibrate"><span class="ico">📐</span><span><b>Calibrate</b><span>Mesh, screws, Z offset, PID.</span></span></a>
+      <a class="k-box sm tile" href="#f-mesh"><span class="ico">🗺️</span><span><b>Bed mesh view</b><span>Your bed as a colour map.</span></span></a>
+      <a class="k-box sm tile" href="#f-console"><span class="ico">⌨️</span><span><b>Console</b><span>Messages and G-code.</span></span></a>
+      <a class="k-box sm tile" href="#f-history"><span class="ico">🕘</span><span><b>Print history</b><span>The last 10 prints.</span></span></a>
+      <a class="k-box sm tile" href="#f-klipper-updates"><span class="ico">⬆️</span><span><b>Klipper updates</b><span>Update the printer's software.</span></span></a>
+      <a class="k-box sm tile" href="#f-wifi"><span class="ico">📶</span><span><b>Set up on the screen</b><span>Wi-Fi from the touchscreen.</span></span></a>
+      <a class="k-box sm tile" href="#f-done"><span class="ico">🔔</span><span><b>Tells you when it's done</b><span>A pop-up and a flash.</span></span></a>
+      <a class="k-box sm tile" href="#f-sleep"><span class="ico">🌙</span><span><b>Sleeps when you're away</b><span>Dims, then turns off.</span></span></a>
+      <a class="k-box sm tile" href="#f-orientation"><span class="ico">📱</span><span><b>Any way up</b><span>Landscape or portrait.</span></span></a>
+      <a class="k-box sm tile" href="#f-live"><span class="ico">🌐</span><span><b>Screen in your browser</b><span>Live view; click to tap.</span></span></a>
+      <a class="k-box sm tile" href="#f-selfcheck"><span class="ico">🩺</span><span><b>Looks after itself</b><span>Fixes a stuck Wi-Fi link.</span></span></a>
+      <a class="k-box sm tile" href="#f-updates"><span class="ico">🔄</span><span><b>Updates from GitHub</b><span>One tap, with a safety net.</span></span></a>
+      <a class="k-box sm tile" href="#f-local"><span class="ico">🏠</span><span><b>Stays on your network</b><span>No cloud, no app.</span></span></a>
     </div>
   </section>
 
@@ -141,8 +157,16 @@
         <figcaption><b>Tune.</b> Change the print while it runs: Z offset, speed, flow, fan and pressure advance.</figcaption>
       </figure>
       <figure>
+        <a href="images/fans.png"><img class="screen" src="images/fans.png" width="800" height="480" alt="Fans, lights and power: a chamber fan and controller fan with -10, +10 and Off, a light with Turn on, and the extruder fan marked Set by Klipper" loading="lazy"></a>
+        <figcaption><b>Fans, lights &amp; power.</b> Extra fans, lights and Moonraker power devices. Fans Klipper runs itself are shown too.</figcaption>
+      </figure>
+      <figure>
         <a href="images/move.png"><img class="screen" src="images/move.png" width="800" height="480" alt="Move tab: X, Y and Z arrows, home buttons, step sizes from 0.1 to 50 mm, the live position, Home all, Motors off and Calibrate" loading="lazy"></a>
         <figcaption><b>Move.</b> Jog in four step sizes, home one axis or all, and see where the head is.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/mesh.png"><img class="screen" src="images/mesh.png" width="800" height="480" alt="Bed mesh: a 3 by 3 colour map from -0.10 to +0.04 mm, the range of 0.144 mm, a colour legend and Load this profile" loading="lazy"></a>
+        <figcaption><b>Bed mesh.</b> The mesh as a colour map with its range. Load or clear a saved profile.</figcaption>
       </figure>
       <figure>
         <a href="images/macros.png"><img class="screen" src="images/macros.png" width="800" height="480" alt="Macros tab: page 1 of 7 of the printer's 80 macros, with Back, Next and Edit buttons" loading="lazy"></a>
@@ -167,6 +191,10 @@
       <figure>
         <a href="images/console.png"><img class="screen" src="images/console.png" width="800" height="480" alt="Console: commands sent and Klipper's replies, with Older, Newer and Send G-code buttons" loading="lazy"></a>
         <figcaption><b>Console.</b> Klipper's messages, and <b>Send G-code</b> for anything else.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/updates.png"><img class="screen" src="images/updates.png" width="800" height="480" alt="Updates: Moonraker, Klipper, system packages, mainsail-config and Mainsail, two with an Update button, and Update all (4) and Check now at the top" loading="lazy"></a>
+        <figcaption><b>Updates.</b> What Moonraker's update manager can update, with <b>Update</b> for each part or all at once.</figcaption>
       </figure>
       <figure>
         <a href="images/screen.png"><img class="screen" src="images/screen.png" width="800" height="480" alt="Screen settings: brightness slider, sleep, flash on finish, four orientations and Restart screen" loading="lazy"></a>
@@ -219,6 +247,37 @@
       <li><div class="k-box"><h3>Add your printer</h3><p>Tap <b>Find printers</b> and tap yours in the list. Not there? <b>Type an address</b>: the one you use for Mainsail or Fluidd.</p></div></li>
       <li><div class="k-box"><h3>Print</h3><p>Home shows your printer. Add more under <b>More → Switch printer</b>, and see them all with <b>Printers</b> at the top. New versions show up under <b>More → Check for updates</b>.</p></div></li>
     </ol>
+  </section>
+
+  <section id="details">
+    <h2 class="k-tag">Features in detail</h2>
+    <div class="grid">
+      <div class="k-box sm feat" id="f-glance"><div class="ico">📊</div><h3>The print at a glance</h3><p>Progress, layer, time spent, time left and the clock time it will be done, next to a picture of the part, the temperatures and the live speed and flow.</p></div>
+      <div class="k-box sm feat" id="f-control"><div class="ico">⏯️</div><h3>Pause, resume, cancel</h3><p>Big buttons for the things you do most. Cancel asks first, and the emergency stop is always one tap away.</p></div>
+      <div class="k-box sm feat" id="f-files"><div class="ico">🖼️</div><h3>Files with pictures</h3><p>Your newest uploads with the slicer's thumbnail, print time and filament. Tap one to print it. When a print finishes, <b>Print again</b> is right there.</p></div>
+      <div class="k-box sm feat" id="f-heat"><div class="ico">🌡️</div><h3>Heat</h3><p>Hotend and bed targets on a number pad, up to four presets you name and set yourself, one tap to cool down, and any chamber sensors your printer has.</p></div>
+      <div class="k-box sm feat" id="f-filament"><div class="ico">🧵</div><h3>Filament in and out</h3><p>Load and unload with your own length and temperature. Loading slows down for the last 20 mm, so the filament doesn't ram into the nozzle.</p></div>
+      <div class="k-box sm feat" id="f-move"><div class="ico">✥</div><h3>Move</h3><p>Jog X, Y and Z in steps of 0.1 to 50 mm, home, and turn the motors off. The position is shown live.</p></div>
+      <div class="k-box sm feat" id="f-tune"><div class="ico">🎛️</div><h3>Tune while it prints</h3><p>Z offset (baby steps, and save it for next time), speed, flow, part fan and pressure advance, each with a reset.</p></div>
+      <div class="k-box sm feat" id="f-fans"><div class="ico">🌀</div><h3>Fans, lights &amp; power</h3><p>Extra fans with speed steps, LEDs and lights with On and Off, and the fans Klipper runs itself, read only. Moonraker power devices (smart plugs, relays) work even while Klipper is off. Turning one off asks first.</p></div>
+      <div class="k-box sm feat" id="f-macros"><div class="ico">⚡</div><h3>Your macros</h3><p>Every macro on the printer, on pages you flip with Next and Back. Choose which ones show up, so the ones you use are on the first page.</p></div>
+      <div class="k-box sm feat" id="f-exclude"><div class="ico">✂️</div><h3>Exclude objects</h3><p>One part of the plate came loose? Skip just that object and let the rest finish.</p></div>
+      <div class="k-box sm feat" id="f-printers"><div class="ico">🖨️</div><h3>All your printers</h3><p>Up to 8 printers on one screen, found on your network. <b>Printers</b> shows them all at once, with progress, state and temperatures, and a tap puts one on the main screen.</p></div>
+      <div class="k-box sm feat" id="f-calibrate"><div class="ico">📐</div><h3>Calibrate</h3><p>Bed mesh, screws tilt, bed screws, probe Z offset and PID tuning for the hotend and bed, each a tap away, with the paper test done on the screen.</p></div>
+      <div class="k-box sm feat" id="f-mesh"><div class="ico">🗺️</div><h3>Bed mesh view</h3><p>The current bed mesh as a colour map, with its lowest and highest point and the range between them. Switch between saved profiles, load one or clear it. Found under <b>Move → Bed mesh</b>.</p></div>
+      <div class="k-box sm feat" id="f-console"><div class="ico">⌨️</div><h3>Console</h3><p>Klipper's messages as they come, and any G-code you type on the screen's keyboard.</p></div>
+      <div class="k-box sm feat" id="f-history"><div class="ico">🕘</div><h3>Print history</h3><p>The last 10 prints: how they ended, how long they took, and <b>Print again</b> for any of them.</p></div>
+      <div class="k-box sm feat" id="f-klipper-updates"><div class="ico">⬆️</div><h3>Klipper updates</h3><p>Moonraker's update manager on the screen: see which parts of the printer's software have a new version (Klipper, Moonraker, Mainsail or Fluidd, system packages), and update one or all of them. More shows how many are waiting.</p></div>
+      <div class="k-box sm feat" id="f-wifi"><div class="ico">📶</div><h3>Set up on the screen</h3><p>Pick your Wi-Fi and type its password right on the touchscreen. No phone or app needed (a phone setup page is there too, if you prefer).</p></div>
+      <div class="k-box sm feat" id="f-done"><div class="ico">🔔</div><h3>Tells you when it's done</h3><p>A pop-up when a print finishes, with how long it took and a <b>Print again</b> button, and the screen flashes so you notice it from across the room (you can turn that off). If a print fails or the printer stops, it tells you why. After a while you choose, the printer shows as Ready again.</p></div>
+      <div class="k-box sm feat" id="f-sleep"><div class="ico">🌙</div><h3>Sleeps when you're away</h3><p>It dims, then turns off, after a time you pick. While a print runs it only dims, so the progress stays readable. A tap wakes it.</p></div>
+      <div class="k-box sm feat" id="f-orientation"><div class="ico">📱</div><h3>Any way up</h3><p>Landscape or portrait, either way round, so it fits where you mount it. Every page has its own tall layout.</p></div>
+      <div class="k-box sm feat" id="f-live"><div class="ico">🌐</div><h3>Screen in your browser</h3><p>The settings page shows the screen live, and you can click it to tap. Handy when the printer is in another room.</p></div>
+      <div class="k-box sm feat" id="f-selfcheck"><div class="ico">🩺</div><h3>Looks after itself</h3><p>The screen keeps an eye on its own connection. If Wi-Fi gets stuck, or it's connected but nothing gets through, it reconnects, and restarts if that doesn't help. After a restart, More shows what happened.</p></div>
+      <div class="k-box sm feat" id="f-updates"><div class="ico">🔄</div><h3>Updates from GitHub</h3><p>The screen tells you when a new version is out and installs it with one tap. If the new firmware won't start, it goes back to the old one.</p></div>
+      <div class="k-box sm feat" id="f-local"><div class="ico">🏠</div><h3>Stays on your network</h3><p>It talks straight to Moonraker on your printers. No cloud account, no app, no subscription.</p></div>
+    </div>
+    <p class="back"><a href="#features">↑ Back to the overview</a></p>
   </section>
 
   <p class="foot-note">PrintPalm is an independent project. It isn't made or supported by BIGTREETECH; K-Touch and PandaTouch are their products. Klipper, Moonraker, Mainsail and Fluidd are open-source projects of their own.</p>
